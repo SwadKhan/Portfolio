@@ -1,11 +1,5 @@
-const { experimental_taintObjectReference } = require('react')
-
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-    experimental: {
-        serverActions: true,
-    }
-}
+const nextConfig = {}
 
 
 module.exports = nextConfig

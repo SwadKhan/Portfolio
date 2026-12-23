@@ -24,19 +24,26 @@ export const sendEmail = async (formdata: FormData) => {
     }
     let data;
     try {
-        await resend.emails.send({
+        const response = await resend.emails.send({
             from: 'Contact  Form(Portfolio)<onboarding@resend.dev>',
             to: 'swad.mustasin.khan@gmail.com',
             subject: "messsage from contact",
             // text: message as string,
 
-            reply_to: senderEmail as string,
+            replyTo: senderEmail as string,
             react: React.createElement(ContactFormEmail, {
                 message: message as string,
                 senderEmail: senderEmail as string,
             }),
 
         })
+
+        if (response.error) {
+            return {
+                error: getErrorMessage(response.error),
+            }
+        }
+        data = response.data;
     } catch (error: unknown) {
         return {
             error: getErrorMessage(error),
